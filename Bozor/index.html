@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSmart — Бозори Премиум</title>
+    
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- НАВБАР БО ФИЛТРҲОИ СЕЛЕКТИВӢ -->
+    <header class="bozor-nav">
+        <div class="nav-container">
+            <h1 class="logo">Agro<span>Smart</span></h1>
+            
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Ҷустуҷӯи маҳсулот...">
+            </div>
+
+            <!-- БЛОКИ СЕЛЕКТҲОИ НАВ -->
+            <div class="nav-filters">
+                <div class="select-wrapper">
+                    <select id="filter-mahsulot">
+                        <option value="All">Ҳама гуна маҳсулот</option>
+                        <option value="Сабзавотҳо">Сабзавотҳо</option>
+                        <option value="Меваҳо">Меваҳо</option>
+                        <option value="Хушк меваҳо">Хушк меваҳо</option>
+                        <option value="Алафҳо">Алафҳо</option>
+                    </select>
+                </div>
+
+                <div class="select-wrapper">
+                    <select id="filter-shahr">
+                        <option value="All">Ҳамаи шаҳрҳо</option>
+                        <option value="Душанбе">Душанбе</option>
+                        <option value="Ҳамадонӣ">Ҳамадонӣ</option>
+                        <option value="Хуҷанд">Хуҷанд</option>
+                        <option value="Фархор">Фархор</option>
+                        <option value="Кӯлоб">Кӯлоб</option>
+                        <option value="Норак">Норак</option>
+                        <option value="Файзобод">Файзобод</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="nav-actions">
+                <button id="cart-toggle-btn" class="cart-btn">
+                    Сабад 🛒 (<span id="cart-count">0</span>)
+                </button>
+                <a href="/Menu/index.html" class="back-btn">Асоси</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- АСОСИИ САҲИФА (ДИГАР СИДЕБАР НЕСТ) -->
+    <main class="main-wrapper">
+        <section class="products-area">
+            <div class="box">
+                <!-- Маҳсулотҳо тавассути JavaScript ин ҷо меоянд -->
+            </div>
+        </section>
+    </main>
+
+    <!-- МОДАЛҲО -->
+    <dialog id="cart-modal" class="custom-modal">
+        <div class="modal-content">
+            <span id="close-cart" class="close-modal">&times;</span>
+            <h3 style="font-size: 20px; margin-bottom: 15px; color: #1e293b;">Сабади харид</h3>
+            <div id="cart-items-list"></div>
+            
+            <div class="cart-summary">
+                <p style="font-size: 16px; color: #475569;">Ҷамъи маблағ: <strong style="color: #10b981; font-size: 20px;"><span id="cart-total-price">0</span>$</strong></p>
+            </div>
+            <button id="btn-checkout" class="checkout-btn" disabled>Расмикунонии фармоиш ➔</button>
+        </div>
+    </dialog>
+
+    <dialog id="checkout-modal" class="custom-modal">
+        <div class="modal-content">
+            <span id="close-checkout" class="close-modal">&times;</span>
+            <h3 style="font-size: 20px; margin-bottom: 10px; color: #1e293b;">Маълумоти интиқол</h3>
+            
+            <form id="checkout-form">
+                <label for="delivery-address">Суроғаи дақиқи Шумо:</label>
+                <input type="text" id="delivery-address" placeholder="Масалан: ш. Душанбе, н. Сино, к. Борбад 21" required>
+                
+                <label for="delivery-phone">Рақами телефони фаъол:</label>
+                <input type="tel" id="delivery-phone" placeholder="Масалан: +992900000000" required>
+                
+                <button type="submit" class="confirm-order-btn">Тасдиқи Фармоиш ва Чек ✅</button>
+            </form>
+        </div>
+    </dialog>
+
+    <dialog id="detail-modal" class="custom-modal">
+        <div class="modal-content">
+            <span id="close-detail" class="close-modal">&times;</span>
+            <div id="detail-container"></div>
+        </div>
+    </dialog>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>

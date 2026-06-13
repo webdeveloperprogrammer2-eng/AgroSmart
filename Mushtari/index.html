@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дархостҳои харидорон | AgroSmart</title>
+    <link rel="stylesheet" href="/Mushtari/style.css">
+
+</head>
+
+<body>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader-spinner"></div>
+        <p style="font-weight: bold; font-size: 16px;">Тафтиши маълумоти корбар дар AgroSmart...</p>
+    </div>
+
+    <nav class="main-navbar">
+        <div class="nav-logo">AgroSmart Dashboard</div>
+        <div class="desktop-nav-links">
+            <a href="/Menu/index.html" class="nav-btn-link">🏠 Ба саҳифаи аввал</a>
+            <a href="/UserProfile/index.html" class="nav-btn-link">👤 Кабинети шахсӣ</a>
+        </div>
+        <button class="mobile-menu-hamburger" id="hamburgerBtn">☰</button>
+    </nav>
+
+    <div class="sidebar-overlay" id="drawerOverlay"></div>
+    <div class="right-drawer" id="rightDrawer">
+        <button class="close-drawer-btn" id="drawerCloseBtn">✕</button>
+        <div class="divider"></div>
+        <div class="drawer-menu">
+            <a href="/Menu/index.html" class="menu-item">🏠 Ба саҳифаи аввал</a>
+            <a href="/UserProfile/index.html" class="menu-item">👤 Кабинети шахсӣ</a>
+            <a href="/Bozor/index.html" class="menu-item active">🛒 Дархостҳои фурушандагон</a>
+        </div>
+        <button class="btn-logout">🚪 Баромадан аз Аккаунт</button>
+    </div>
+
+    <main class="profile-content">
+        <div class="welcome-header">
+            <h1>🛒 Тахтаи дархостҳои харидорон</h1>
+            <p>Дар ин ҷо харидорон маҳсулоти лозимаашонро мегузоранд. Шумо метавонед пешниҳоди худро фиристед ва
+                шартнома бандед.</p>
+        </div>
+
+        <div class="action-cards">
+            <div class="action-card card-blue">
+                <div class="card-bg-glow"></div>
+                <span class="card-icon">📝</span>
+                <h3>Дархости нав доред?</h3>
+                <p>Агар куҷое харидор бошад, маҳсулоташро менависад, то деҳқонон пешниҳод кунанд.</p>
+                <button class="btn-action" id="createRequestBtn">+ Эҷод кардани дархост</button>
+            </div>
+        </div>
+
+        <section class="section-container">
+            <h2>📦 Дархостҳои ҷорӣ аз ширкатҳо</h2>
+            <div class="cards-grid"></div>
+        </section>
+    </main>
+
+    <dialog class="CustomModal" id="regRedirectModal">
+        <div style="padding: 24px; text-align: center; display: flex; flex-direction: column; gap: 16px;">
+            <span style="font-size: 50px;">⚠️</span>
+            <h3 style="font-size: 18px; color: #ef4444; font-weight: 800;">Шумо узви AgroSmart.tj нестед!</h3>
+            <p style="font-size: 14px; color: #475569;">Шумо наметавонед дархостро қабул кунед ё созед. Барои қабул
+                кардан ба сомонаи mo регистратсия кунед !!!</p>
+            <button class="btn-action" id="goToRegBtn" style="background: var(--primary-grad);">📝 Сабтином шудан
+                (Регистратсия)</button>
+        </div>
+    </dialog>
+
+    <dialog class="CustomModal" id="requestModal">
+        <div class="modal-header header-blue">
+            <h3>📝 Эҷоди дархости нави харид</h3>
+            <button class="close-x" id="closeRequestModalX">✕</button>
+        </div>
+        <form class="modal-form" id="requestForm">
+            <div class="input-group">
+                <label>Номи Корхона / Ширкат:</label>
+                <input type="text" id="reqCompany" placeholder="Масалан: ҶДММ Оби Зулол" required>
+            </div>
+            <div class="input-group">
+                <label>Маҳсулоти лозима:</label>
+                <input type="text" id="reqProduct" placeholder="Масалан: Картошка..." required>
+            </div>
+            <div class="input-group">
+                <label>Ҳаҷми лозима:</label>
+                <input type="text" id="reqVolume" placeholder="Масалан: 1.5 тонна" required>
+            </div>
+            <div class="input-group">
+                <label>Тавсифи дархост:</label>
+                <textarea id="reqDesc" placeholder="Муфассал шартҳоро нависед..." required></textarea>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="closeRequestModalBtn">Баргаштан</button>
+                <button type="submit" class="btn-submit submit-blue">Сабт кардан</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="CustomModal" id="acceptOrderModal">
+        <div class="modal-header header-blue">
+            <h3>🤝 Расмикунонии дархости клиент</h3>
+            <button class="close-x" id="closeAcceptModalX">✕</button>
+        </div>
+        <form class="modal-form" id="acceptForm">
+            <div class="input-group">
+                <label>Корхона / Харидор:</label>
+                <input type="text" id="buyerName" readonly style="background: #e2e8f0; color: #475569;">
+            </div>
+            <div class="input-group">
+                <label>ТЕЛЕФОНИ ХАРИДОР (МАЪЛУМОТИ ПУРРА):</label>
+                <input type="text" id="buyerPhone" readonly
+                    style="background: #e2e8f0; font-weight: 700; color: #10b981;">
+            </div>
+            <div class="input-group">
+                <label>Маҳсулоти дархостшуда:</label>
+                <input type="text" id="requestedProduct" readonly style="background: #e2e8f0; color: #475569;">
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 10px; padding: 10px 0;">
+                <input type="checkbox" id="hasProductCheckbox" style="width: auto; cursor: pointer;">
+                <label for="hasProductCheckbox"
+                    style="font-size: 13px; font-weight: 700; color: #0f172a; cursor: pointer;">Ҳамин қадар маҳсулоти
+                    гуфтаи харидорро дорам</label>
+            </div>
+
+            <div class="input-group" id="priceSection" style="display: none; flex-direction: column;">
+                <label>Нархи пешниҳодии шумо барои 1 кг (бо сомонӣ):</label>
+                <input type="number" id="productPrice" placeholder="Масалан: 4.5">
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="closeAcceptModalBtn">Баргаштан</button>
+                <button type="submit" class="btn-submit submit-blue">📞 Фиристодани Шартнома</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="CustomModal" id="editRequestModal">
+        <div class="modal-header header-blue">
+            <h3>✏️ Таҳрири дархост</h3>
+            <button class="close-x" id="closeEditX">✕</button>
+        </div>
+        <form class="modal-form" id="editRequestForm">
+            <div class="input-group">
+                <label>Номи Корхона:</label>
+                <input type="text" id="editReqCompany" required>
+            </div>
+            <div class="input-group">
+                <label>Маҳсулот:</label>
+                <input type="text" id="editReqProduct" required>
+            </div>
+            <div class="input-group">
+                <label>Ҳаҷм:</label>
+                <input type="text" id="editReqVolume" required>
+            </div>
+            <div class="input-group">
+                <label>Тавсиф:</label>
+                <textarea id="editReqDesc" required></textarea>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="closeEditBtn">Баргаштан</button>
+                <button type="submit" class="btn-submit submit-blue">Навсозӣ</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="/Mushtari/main.js"></script>
+</body>
+
+</html>

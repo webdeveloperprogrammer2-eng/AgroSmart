@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="tg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кабинети Шахсӣ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR (БЕ SIDEBAR-И ЧАП) -->
+    <header class="main-navbar">
+        <div class="nav-logo">AgroSmart Dashboard</div>
+        <button class="profile-toggle-btn" id="openMenuBtn">
+            <span id="navAvatarLetter">M</span>
+        </button>
+    </header>
+
+    <!-- RIGHT DRAWER (ПАРДАИ ТАРАФИ РОСТ БАРОИ ПРОФИЛ) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="right-drawer" id="profileSidebar">
+        <button class="close-drawer-btn" id="closeMenuBtn">✕</button>
+        <div class="drawer-user-info">
+            <div class="user-avatar" id="avatarLetter">M</div>
+            <h2 id="profileName">Деҳқон</h2>
+            <div class="user-phone" id="profilePhone">📱 +992 ...</div>
+            <div class="badge-status">Деҳқони фаъол</div>
+        </div>
+        <div class="divider"></div>
+        <nav class="drawer-menu">
+            <a href="/Bozor/index.html" class="menu-item">🛒 Ба Бозор гузаштан</a>
+            <a href="/BozoriZamin/index.html" class="menu-item">🚜 Ба Бозори замин гузаштан</a>
+            <a href="/Menu/index.html" class="menu-item">🏠 Ба саҳифаи аввал</a>
+            <button class="btn-logout" id="btnLogout">🚪 Баромадан аз Аккаунт</button>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="profile-content">
+        <div class="welcome-header">
+            <h1>Хуш омадед ба кабинети шахсӣ!</h1>
+            <p>Дар ин ҷо шумо метавонед маҳсулот ва заминҳои худро барои фурӯшу иҷора илова кунед.</p>
+        </div>
+
+        <div class="action-cards" style="cursor: pointer;">
+            <div class="action-card card-green" id="btnAddProduct">
+                <div class="card-bg-glow"></div>
+                <span class="card-icon">🍏</span>
+                <h3>Маҳсулоти нав</h3>
+                <p>Мева, сабзавот ё зироати худро ба бозор илова кунед.</p>
+                <button class="btn-action">+ Иловаи маҳсулот</button>
+            </div>
+
+            <div class="action-card card-blue" id="btnAddLand" style="cursor: pointer;">
+                <div class="card-bg-glow"></div>
+                <span class="card-icon">🚜</span>
+                <h3>Замини нав</h3>
+                <p>Замин ё гармхонаи худро барои иҷора омода кунед.</p>
+                <button class="btn-action">+ Иловаи замин</button>
+            </div>
+        </div>
+
+        <!-- PRODUCTS SECTION WITH COUNTER -->
+        <div class="section-container">
+            <h2>📦 Маҳсулоти ҷории шумо (<span id="prodCount">0</span>)</h2>
+            <div class="cards-grid" id="myProductsContainer">
+                <p class="empty-text">Шумо ҳанӯз маҳсулот илова накардаед.</p>
+            </div>
+        </div>
+
+        <!-- LANDS SECTION WITH COUNTER -->
+        <div class="section-container" style="margin-top: 40px;">
+            <h2>🚜 Заминҳои ҷории шумо (<span id="landCount">0</span>)</h2>
+            <div class="cards-grid" id="myLandsContainer">
+                <p class="empty-text">Шумо ҳанӯз замин илова накардаед.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODALS (DIALOGS WITH 0.5s ANIMATION) -->
+    <dialog class="CustomModal AddModal" id="productModal">
+        <div class="modal-header header-green">
+            <h3>Иловаи маҳсулот</h3>
+            <button class="close-x closeBtnAdding">✕</button>
+        </div>
+        <form class="modal-form addForm">
+            <div class="input-group">
+                <label>Суратрати маҳсулот (URL)</label>
+                <input type="text" name="inpImage" placeholder="https://example.com/apple.png">
+            </div>
+            <div class="input-group">
+                <label>Номи маҳсулот</label>
+                <input type="text" name="inpName" required placeholder="Масалан: Себи Сурх">
+            </div>
+            <div class="input-group">
+                <label>Категория</label>
+                <select name="selectCateg">
+                    <option value="fruit">Меваҳо</option>
+                    <option value="vegetable">Сабзавот</option>
+                    <option value="grain">Зироат</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Шаҳр</label>
+                <select name="selectCity">
+                    <option value="Dushanbe">Душанбе</option>
+                    <option value="Khujand">Хуҷанд</option>
+                    <option value="Bokhtar">Бохтар</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Тавсиф (Description)</label>
+                <textarea name="inpDesc" placeholder="Дар бораи маҳсулот маълумот диҳед..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Нарх (ТҶШ)</label>
+                <input type="number" name="inpPrice" placeholder="0" required>
+            </div>
+            <div class="input-group">
+                <label>Миқдор (Хисоби умумӣ)</label>
+                <input type="number" name="inpHamagi" placeholder="0" required>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary closeBtnAdding">Баргаштан</button>
+                <button type="submit" class="btn-submit submit-green">Илова кардан</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="CustomModal EditModal">
+        <div class="modal-header header-green">
+            <h3>Таҳрири маҳсулот</h3>
+            <button class="close-x closeBtnEditing">✕</button>
+        </div>
+        <form class="modal-form editForm">
+            <div class="input-group">
+                <label>Сурат (URL)</label>
+                <input type="text" name="editImage">
+            </div>
+            <div class="input-group">
+                <label>Номи маҳсулот</label>
+                <input type="text" name="editName" required>
+            </div>
+            <div class="input-group">
+                <label>Категория</label>
+                <select name="editCateg">
+                    <option value="fruit">Меваҳо</option>
+                    <option value="vegetable">Сабзавот</option>
+                    <option value="grain">Зироат</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Шаҳр</label>
+                <select name="editCity">
+                    <option value="Dushanbe">Душанбе</option>
+                    <option value="Khujand">Хуҷанд</option>
+                    <option value="Bokhtar">Бохтар</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Тавсиф</label>
+                <textarea name="editDesc"></textarea>
+            </div>
+            <div class="input-group">
+                <label>Нарх (ТҶШ)</label>
+                <input type="number" name="editPrice" required>
+            </div>
+            <div class="input-group">
+                <label>Миқдор</label>
+                <input type="number" name="editHamagi" required>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary closeBtnEditing">Баргаштан</button>
+                <button type="submit" class="btn-submit submit-green">Сабт кардан</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="CustomModal LandModal" id="landModal">
+        <div class="modal-header header-blue">
+            <h3>Иловаи замин барои иҷора</h3>
+            <button class="close-x closeBtnLand">✕</button>
+        </div>
+        <form class="modal-form landForm">
+            <div class="input-group">
+                <label>Сурати замин (URL)</label>
+                <input type="text" name="landImage" placeholder="https://example.com/land.png">
+            </div>
+            <div class="input-group">
+                <label>Номи объект / Намуди замин</label>
+                <input type="text" name="landName" required placeholder="Масалан: Гармхона ё Замини корам">
+            </div>
+            <div class="input-group">
+                <label>Шаҳр / Ноҳия</label>
+                <select name="landCity">
+                    <option value="Dushanbe">Душанбе</option>
+                    <option value="Rudaki">Рӯдакӣ</option>
+                    <option value="Hissor">Ҳисор</option>
+                    <option value="Vahdat">Ваҳдат</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Масоҳат (сотиқ)</label>
+                <input type="number" name="landSize" placeholder="0" required>
+            </div>
+            <div class="input-group">
+                <label>Тавсифи замин</label>
+                <textarea name="landDesc" placeholder="Дар бораи шароити замин нависед..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Нархи иҷора (ТҶШ барои як моҳ)</label>
+                <input type="number" name="landPrice" placeholder="0" required>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary closeBtnLandSecondary">Баргаштан</button>
+                <button type="submit" class="btn-submit submit-blue">Илова кардан</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="CustomModal EditLandModal">
+        <div class="modal-header header-blue">
+            <h3>Таҳрири замин</h3>
+            <button class="close-x closeBtnEditLand">✕</button>
+        </div>
+        <form class="modal-form editLandForm">
+            <div class="input-group">
+                <label>Сурат (URL)</label>
+                <input type="text" name="editLandImage">
+            </div>
+            <div class="input-group">
+                <label>Номи обект</label>
+                <input type="text" name="editLandName" required>
+            </div>
+            <div class="input-group">
+                <label>Шаҳр</label>
+                <select name="editLandCity">
+                    <option value="Dushanbe">Душанбе</option>
+                    <option value="Rudaki">Рӯдакӣ</option>
+                    <option value="Khujand">Хуҷанд</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Нарх</label>
+                <input type="number" name="editLandPrice" required>
+            </div>
+            <div class="input-group">
+                <label>Масоҳат (сотиқ)</label>
+                <input type="number" name="editLandSize" required>
+            </div>
+            <div class="input-group">
+                <label>Тавсиф</label>
+                <textarea name="editLandDesc"></textarea>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary closeBtnEditLandSecondary">Баргаштан</button>
+                <button type="submit" class="btn-submit submit-blue">Сабт кардан</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="CustomModal DeleteModal">
+        <div style="padding: 20px; text-align: center;">
+            <h3>Маҳсулотро нест кардан мехоҳед?</h3>
+            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+                <button id="btnCancelDelete" class="btn-secondary" style="padding: 8px 16px;">Нез</button>
+                <button id="btnConfirmDelete"
+                    style="background: #ef4444; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">Ҳа,
+                    нест кун</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog class="CustomModal DeleteLandModal">
+        <div style="padding: 20px; text-align: center;">
+            <h3>Заминро аз рӯйхат нест кардан мехоҳед?</h3>
+            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+                <button id="btnCancelDeleteLand" class="btn-secondary" style="padding: 8px 16px;">Нез</button>
+                <button id="btnConfirmDeleteLand"
+                    style="background: #ef4444; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">Ҳа,
+                    нест кун</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script type="module" src="/UserProfile/main.js"></script>
+</body>
+
+</html>

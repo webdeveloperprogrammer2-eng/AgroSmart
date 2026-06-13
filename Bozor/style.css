@@ -1,0 +1,433 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    background-color: #f8fafc;
+    color: #334155;
+    padding-top: 110px; /* Барои он ки маҳсулотҳо зери навбари баланд намонанд */
+}
+
+/* ==========================================================================
+   НАВБАР ВА ЭЛЕМЕНТҲОИ ОН
+   ========================================================================== */
+.bozor-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    background: #ffffff;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    border-bottom: 1px solid #e2e8f0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+}
+
+.nav-container {
+    width: 94%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+}
+
+.logo span {
+    color: #10b981;
+}
+
+.search-box input {
+    width: 280px;
+    height: 46px;
+    padding: 0 20px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    outline: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    background: #f8fafc;
+}
+
+.search-box input:focus {
+    border-color: #10b981;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+}
+
+/* БЛОКИ НАВИ СЕЛЕКТҲО (ФИЛТРҲО ДАР НАВБАР) */
+.nav-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.select-wrapper {
+    position: relative;
+}
+
+/* Дизайни Премиуми Селектҳо */
+.nav-filters select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: #f1f5f9;
+    border: 1.5px solid #e2e8f0;
+    padding: 11px 40px 11px 16px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    min-width: 180px;
+}
+
+.nav-filters select:hover {
+    background-color: #e2e8f0;
+    border-color: #cbd5e1;
+}
+
+.nav-filters select:focus {
+    background-color: #ffffff;
+    border-color: #10b981;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+}
+
+/* Иконаи тирча (стрелка) дар даруни селект */
+.select-wrapper::after {
+    content: '▾';
+    font-size: 14px;
+    color: #64748b;
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.cart-btn {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
+}
+
+.cart-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+}
+
+.back-btn {
+    text-decoration: none;
+    color: #475569;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+}
+
+.back-btn:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+/* ==========================================================================
+   МАЙДОНИ АСОСИИ МАҲСУЛОТҲО (ПАНЕЛИ ЧАП НЕСТ)
+   ========================================================================== */
+.main-wrapper {
+    width: 94%;
+    max-width: 1400px;
+    margin: 20px auto 40px auto;
+}
+
+.products-area {
+    width: 100%;
+}
+
+.box {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 28px;
+}
+
+/* КАРТАҲОИ МАҲСУЛОТ БО СТИЛИ МОДЕРН */
+.card {
+    background: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02);
+    border: 1px solid #f1f5f9;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    height: 460px; 
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 30px rgba(15, 23, 42, 0.08);
+    border-color: #cbd5e1;
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: #f8fafc;
+    transition: transform 0.5s ease;
+}
+
+.card:hover img {
+    transform: scale(1.02);
+}
+
+.card > div {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: space-between; 
+}
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.card h2.product-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.3px;
+}
+
+.card h2.product-price {
+    color: #10b981;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.card h2.product-stock {
+    font-size: 12px;
+    background: #f1f5f9;
+    padding: 4px 10px;
+    border-radius: 8px;
+    width: fit-content;
+    color: #475569;
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 15px; 
+}
+
+.btn-buy {
+    width: 100%;
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-buy:hover {
+    background: #059669;
+}
+
+.btn-detail {
+    width: 100%;
+    background: #ffffff;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+    padding: 11px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-detail:hover {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+/* ==========================================================================
+   МОДАЛҲО БО БЛУР
+   ========================================================================== */
+.custom-modal {
+    border: none;
+    border-radius: 24px;
+    padding: 30px;
+    width: 92%;
+    max-width: 480px;
+    margin: auto;
+    background: #ffffff;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.2);
+}
+
+.custom-modal::backdrop {
+    background: rgba(15, 23, 42, 0.3);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.close-modal {
+    align-self: flex-end;
+    font-size: 28px;
+    font-weight: bold;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: color 0.2s;
+    margin-top: -15px;
+    margin-bottom: 10px;
+}
+
+.close-modal:hover {
+    color: #ef4444;
+}
+
+#checkout-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#checkout-form label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #334155;
+}
+
+#checkout-form input {
+    width: 100%;
+    height: 50px;
+    padding: 0 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    outline: none;
+    background: #f8fafc;
+    font-size: 15px;
+    transition: all 0.2s;
+}
+
+#checkout-form input:focus {
+    border-color: #10b981;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+}
+
+.checkout-btn, .confirm-order-btn {
+    width: 100%;
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background 0.2s;
+}
+
+.checkout-btn:disabled {
+    background: #cbd5e1;
+    cursor: not-allowed;
+}
+
+.checkout-btn:hover:not(:disabled), .confirm-order-btn:hover {
+    background: #059669;
+}
+
+/* ==========================================================================
+   АДАПТИВНОСТЬ БАРОИ МОБИЛӢ (RESPONSIVE)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .nav-filters select {
+        min-width: 140px;
+        padding: 10px 32px 10px 12px;
+        font-size: 13px;
+    }
+    .search-box input {
+        width: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 150px; /* Фазои иловагӣ дар телефон, чунки навбар дуқатора мешавад */
+    }
+    .bozor-nav {
+        height: auto;
+        padding: 15px 0;
+    }
+    .nav-container {
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+    .nav-filters {
+        order: 3; /* Дар телефон филтрҳо ба қатори поён мегузаранд */
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 12px;
+    }
+    .select-wrapper {
+        flex: 1;
+    }
+    .nav-filters select {
+        width: 100%;
+    }
+    .search-box {
+        display: none; /* Ҷустуҷӯи калон дар телефон пинҳон мешавад ё кӯтоҳ мешавад */
+    }
+}

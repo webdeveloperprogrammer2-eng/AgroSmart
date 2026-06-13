@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSmart — Бозори Замин</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="/BozoriZamin/style.css">
+</head>
+
+<body>
+
+    <header class="bozor-nav">
+        <div class="nav-container">
+            <h1 class="logo">Agro<span>Smart</span> <small
+                    style="font-size:14px; color:#64748b; font-weight:400;">Замин</small></h1>
+
+            <div class="nav-filter-group">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Ҷустуҷӯи замин...">
+                </div>
+
+                <div class="select-box">
+                    <select id="filter-shahr" class="custom-select">
+                        <option value="All">Ҳамаи шаҳрҳо</option>
+                        <option value="Dushanbe">Душанбе</option>
+                        <option value="NohiyaiHamadoni">Ноҳияи Ҳамадонӣ</option>
+                        <option value="Khujand">Хуҷанд</option>
+                        <option value="Farkhor">Фархор</option>
+                        <option value="Kulob">Кӯлоб</option>
+                        <option value="Norak">Норак</option>
+                        <option value="Fayzobod">Файзобод</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <button id="cart-toggle-btn" class="cart-btn">
+                    Сабад 🛒 (<span id="cart-count">0</span>)
+                </button>
+                <a href="/Menu/index.html" class="back-btn">Асосӣ</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-wrapper">
+        <section class="products-area">
+            <div class="box"></div>
+        </section>
+    </main>
+
+    <dialog id="cart-modal" class="custom-modal">
+        <div class="modal-content">
+            <span id="close-cart" class="close-modal">&times;</span>
+            <h3>Сабади дархостҳо</h3>
+            <div id="cart-items-list"></div>
+            <div class="cart-summary">
+                <p>Ҷамъи маблағ: <strong><span id="cart-total-price">0</span>$</strong></p>
+            </div>
+            <button id="btn-checkout" class="checkout-btn" disabled>Расмикунонии шартнома ➔</button>
+        </div>
+    </dialog>
+
+    <dialog id="checkout-modal" class="custom-modal">
+        <div class="modal-content">
+            <span id="close-checkout" class="close-modal">&times;</span>
+            <h3>Маълумоти харидор</h3>
+            <form id="checkout-form">
+                <input type="tel" id="delivery-phone" placeholder="Рақами телефони шумо" required>
+
+                <button type="submit">
+                    Ирсоли дархост
+                </button>
+            </form>
+        </div>
+    </dialog>
+
+    <dialog id="detail-modal" class="custom-modal">
+        <div class="modal-content">
+            <span id="close-detail" class="close-modal">&times;</span>
+            <div id="detail-container"></div>
+        </div>
+    </dialog>
+
+    <script type="module" src="/BozoriZamin/main.js"></script>
+</body>
+
+</html>
